@@ -39,11 +39,7 @@ cp jammy.raw disk.raw
 export SPDK_SCRIPTS=/opt/spdk/scripts
 HUGEMEM=5120 $SPDK_SCRIPTS/setup.sh
 
-$SPDK_BIN/vhost --config spdk_conf.json -S /var/tmp
-
-# in another window
-# ONLY one of following commands, depending on if you want encrypted or unencrypted
-$SPDK_SCRIPTS/rpc.py vhost_create_blk_controller vhost.1 aio0
+sudo ~/projects/bdev_ubi/bin/vhost_ubi --json spdk_conf.json  -S /var/tmp/
 ```
 
 ### 3a. Run qemu
