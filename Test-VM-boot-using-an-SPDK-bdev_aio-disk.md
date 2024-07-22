@@ -50,7 +50,7 @@ $SPDK_SCRIPTS/rpc.py vhost_create_blk_controller vhost.1 aio0
 
 ```
 sudo qemu-system-x86_64 \
-   --enable-kvm -cpu host -smp 2 -m 4G \
+   --enable-kvm -cpu host -smp 2 -m 1G \
    -object memory-backend-file,id=mem0,size=1G,mem-path=/dev/hugepages,share=on -numa node,memdev=mem0 \
    -chardev socket,id=spdk_vhost_blk0,path=/var/tmp/vhost.1,reconnect=1 \
    -device vhost-user-blk-pci,chardev=spdk_vhost_blk0,num-queues=4,bootindex=0 \
