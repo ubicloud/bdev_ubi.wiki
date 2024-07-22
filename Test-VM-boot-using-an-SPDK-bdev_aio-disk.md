@@ -55,7 +55,8 @@ sudo qemu-system-x86_64 \
    -chardev socket,id=spdk_vhost_blk0,path=/var/tmp/vhost.1,reconnect=1 \
    -device vhost-user-blk-pci,chardev=spdk_vhost_blk0,num-queues=4,bootindex=0 \
    -drive file=/tmp/ubuntu-cloudinit.img,format=raw \
-   -nographic
+   -nographic \
+   -nic none
 ```
 
 Login with:
