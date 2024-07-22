@@ -77,7 +77,7 @@ chmod a+x cloud-hypervisor
     --disk path=/tmp/ubuntu-cloudinit.img \
     --disk vhost_user=true,socket=/var/tmp/vhost.1,num_queues=1,queue_size=256 \
     --cpus boot=1 \
-    --memory size=4G,hugepages=on,shared=true \
+    --memory size=2G,hugepages=on,shared=true \
     --net "tap=,mac=,ip=,mask=" \
     --serial tty \
     --console off
