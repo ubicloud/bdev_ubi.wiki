@@ -88,3 +88,35 @@ dd if=/dev/random of=2.txt bs=512 count=1000000
 sync 2.txt
 lsblk
 ```
+
+### 5. Snapshots
+
+req.0 is:
+```
+{
+  "jsonrpc": "2.0",
+  "method": "bdev_ubi_snapshot",
+  "params": {"name": "ubi0", "path":"/tmp/ubi.snapshot"},
+  "id": 1
+}
+```
+
+req.1 is:
+```
+{
+  "jsonrpc": "2.0",
+  "method": "bdev_ubi_snapshot_status",
+  "params": {"name": "ubi0"},
+  "id": 1
+}
+```
+
+To start snapshot
+```
+sudo socat - UNIX-CONNECT:/var/tmp/spdk.sock < ~/tmp/req.0 | jq .
+```
+
+To check status
+```
+sudo socat - UNIX-CONNECT:/var/tmp/spdk.sock < ~/tmp/req.1 | jq .
+```
