@@ -56,6 +56,8 @@ sudo qemu-system-x86_64 \
 ```
 
 With 2 disks:
+
+```
 sudo qemu-system-x86_64 \
    --enable-kvm -cpu host -smp 2 -m 1G \
    -object memory-backend-file,id=mem0,size=1G,mem-path=/dev/hugepages,share=on -numa node,memdev=mem0 \
@@ -66,6 +68,7 @@ sudo qemu-system-x86_64 \
    -drive file=/tmp/ubuntu-cloudinit.img,format=raw \
    -nographic \
    -nic none
+```
 
 Login with:
 * User: cloud
