@@ -9,6 +9,12 @@ echo '{"subsystems":[{"subsystem":"bdev","config":[{"method":"bdev_aio_create","
 > spdk_conf.json
 ```
 
+Enable hugepages:
+
+```
+echo 2048 | sudo tee  /proc/sys/vm/nr_hugepages
+```
+
 ### 1. Download & create image
 ```
 wget https://cloud-images.ubuntu.com/jammy/current/jammy-server-cloudimg-amd64.img
