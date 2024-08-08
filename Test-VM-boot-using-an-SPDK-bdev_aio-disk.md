@@ -30,7 +30,7 @@ mcopy -oi /tmp/ubuntu-cloudinit.img -s ./network-config ::
 mcopy -oi /tmp/ubuntu-cloudinit.img -s ./meta-data ::
 
 # convert image to raw format
-qemu-img convert -p -f qcow2 -O raw jammy-server-cloudimg-amd64.img jammy.raw
+qemu-img convert -p -f qcow2 -O raw ubuntu-22.04-server-cloudimg-amd64.img jammy.raw
 truncate -s 5G jammy.raw
 
 # for unencrypted, just a simple copy
