@@ -83,14 +83,16 @@ Login with:
 ### 3b. Run cloud-hypervisor
 
 ```
-wget https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v33.0/cloud-hypervisor
+wget https://github.com/cloud-hypervisor/cloud-hypervisor/releases/download/v35.1/cloud-hypervisor
 
 wget https://github.com/cloud-hypervisor/rust-hypervisor-firmware/releases/download/0.4.2/hypervisor-fw
+
+wget https://github.com/ubicloud/build-edk2-firmware/releases/download/edk2-stable202311-x64/CLOUDHV-x64.fd
 
 chmod a+x cloud-hypervisor
 
 sudo ./cloud-hypervisor \
-    --kernel ./hypervisor-fw \
+    --kernel ./CLOUDHV-x64.fd \
     --disk path=/tmp/ubuntu-cloudinit.img \
     --disk vhost_user=true,socket=/var/tmp/vhost.0,num_queues=1,queue_size=256 \
     --cpus boot=1 \
