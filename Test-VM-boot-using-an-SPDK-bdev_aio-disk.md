@@ -89,7 +89,7 @@ wget https://github.com/cloud-hypervisor/rust-hypervisor-firmware/releases/downl
 
 chmod a+x cloud-hypervisor
 
-./cloud-hypervisor \
+sudo ./cloud-hypervisor \
     --kernel ./hypervisor-fw \
     --disk path=/tmp/ubuntu-cloudinit.img \
     --disk vhost_user=true,socket=/var/tmp/vhost.0,num_queues=1,queue_size=256 \
