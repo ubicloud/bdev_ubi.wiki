@@ -51,3 +51,9 @@ cloud-hyperviso(2814)─┬─{__rng}(2900)
                       ├─{vmm_signal_hand}(2817)
                       └─{vmm}(2815)
 ```
+
+```
+# ss -xp
+Netid State Recv-Q Send-Q                Local Address:Port   Peer Address:Port  Process
+u_str ESTAB 0      0                                 * 29839             * 159958 users:(("cloud-hyperviso",pid=2814,fd=2),("cloud-hyperviso",pid=2814,fd=1))
+```
