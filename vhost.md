@@ -15,3 +15,13 @@ From `man netstat`:
 RefCnt
        The reference count (i.e. attached processes via this socket).
 ```
+
+```
+# sudo lsof /home/spdk/spdk-v23.09-ubi-0.2.sock
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF  NODE NAME
+reactor_0 1890 spdk   37u  unix 0xff4715464cc69100      0t0 13853 /home/spdk/spdk-v23.09-ubi-0.2.sock type=STREAM
+
+# sudo lsof /var/storage/vhost/vm7s9ycb_0
+COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF   NODE NAME
+reactor_0 1890 spdk   42u  unix 0xff4715464cc69980      0t0 226082 /var/storage/vhost/vm7s9ycb_0 type=STREAM
+```
