@@ -35,3 +35,19 @@ systemd-j 1486     root   37u  unix 0xff47154630bbb740      0t0 159958 /run/syst
 cloud-hyp 2814 vm7s9ycb    1u  unix 0xff47154630bbd940      0t0  29839 type=STREAM ->INO=159958 1486,systemd-j,37u 1,systemd,111u
 cloud-hyp 2814 vm7s9ycb    2u  unix 0xff47154630bbd940      0t0  29839 type=STREAM ->INO=159958 1486,systemd-j,37u 1,systemd,111u
 ```
+
+```
+# pstree 2814 --thread-names --show-pids
+cloud-hyperviso(2814)─┬─{__rng}(2900)
+                      ├─{_disk0}(2904)
+                      ├─{_disk1_q0}(2905)
+                      ├─{_net2_ctrl}(2901)
+                      ├─{_net2_qp0}(2902)
+                      ├─{_net2_qp1}(2903)
+                      ├─{http-server}(2816)
+                      ├─{iou-wrk-2905}(3040)
+                      ├─{vcpu0}(2869)
+                      ├─{vcpu1}(2870)
+                      ├─{vmm_signal_hand}(2817)
+                      └─{vmm}(2815)
+```
