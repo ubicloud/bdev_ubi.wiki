@@ -25,3 +25,13 @@ reactor_0 1890 spdk   37u  unix 0xff4715464cc69100      0t0 13853 /home/spdk/spd
 COMMAND    PID USER   FD   TYPE             DEVICE SIZE/OFF   NODE NAME
 reactor_0 1890 spdk   42u  unix 0xff4715464cc69980      0t0 226082 /var/storage/vhost/vm7s9ycb_0 type=STREAM
 ```
+
+
+```
+# lsof +E -aUc cloud
+COMMAND    PID     USER   FD   TYPE             DEVICE SIZE/OFF   NODE NAME
+systemd      1     root  111u  unix 0xff47154630bbb740      0t0 159958 /run/systemd/journal/stdout type=STREAM ->INO=29839 2814,cloud-hyp,2u 2814,cloud-hyp,1u
+systemd-j 1486     root   37u  unix 0xff47154630bbb740      0t0 159958 /run/systemd/journal/stdout type=STREAM ->INO=29839 2814,cloud-hyp,2u 2814,cloud-hyp,1u
+cloud-hyp 2814 vm7s9ycb    1u  unix 0xff47154630bbd940      0t0  29839 type=STREAM ->INO=159958 1486,systemd-j,37u 1,systemd,111u
+cloud-hyp 2814 vm7s9ycb    2u  unix 0xff47154630bbd940      0t0  29839 type=STREAM ->INO=159958 1486,systemd-j,37u 1,systemd,111u
+```
