@@ -6,7 +6,7 @@ unix  3      [ ]         STREAM     CONNECTED     35169    /var/tmp/vhost.0
 unix  2      [ ACC ]     STREAM     LISTENING     60158    /var/tmp/vhost.0
 ```
 
-From `ss -xp` output:
+From `ss -x -a -p -e` output:
 
 ```
 Netid State  Recv-Q Send-Q                                                       Local Address:Port  Peer Address:Port Process
