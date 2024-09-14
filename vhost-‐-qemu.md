@@ -9,11 +9,11 @@ unix  2      [ ACC ]     STREAM     LISTENING     60158    /var/tmp/vhost.0
 From `ss -xp` output:
 
 ```
-Netid State Recv-Q Send-Q                                  Local Address:Port  Peer Address:Port Process
+Netid State  Recv-Q Send-Q                                                       Local Address:Port  Peer Address:Port Process
 ...
-u_str ESTAB 0      0                                    /var/tmp/vhost.0 35169            * 36535
+u_str ESTAB  0      0                                                         /var/tmp/vhost.0 35169            * 36535 <-> ino:11272700 dev:0/64513
 ...
-u_str ESTAB 0      0                                                   * 36535            * 35169
+u_str ESTAB  0      0                                                                        * 36535            * 35169 <->
 ```
 
 
