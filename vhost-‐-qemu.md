@@ -5,3 +5,13 @@ $ netstat -a | grep vhost
 unix  3      [ ]         STREAM     CONNECTED     35169    /var/tmp/vhost.0
 unix  2      [ ACC ]     STREAM     LISTENING     60158    /var/tmp/vhost.0
 ```
+
+From `ss -xp` output:
+
+```
+Netid State Recv-Q Send-Q                                  Local Address:Port  Peer Address:Port Process
+u_str ESTAB 0      0                                    /var/tmp/vhost.0 35169            * 36535
+u_str ESTAB 0      0                                                   * 36535            * 35169
+```
+
+
