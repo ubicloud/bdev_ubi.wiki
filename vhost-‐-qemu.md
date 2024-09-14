@@ -18,4 +18,12 @@ u_str ESTAB  0      0                                                           
 u_str LISTEN 0      128                                                       /var/tmp/vhost.0 60158            * 0
 ```
 
+After killing qemu:
 
+```
+$ ss -x -a -p | grep "/var/tmp/vhost.0"
+u_str LISTEN 0      128                                                       /var/tmp/vhost.0 60158            * 0
+
+$ netstat -a | grep vhost
+unix  2      [ ACC ]     STREAM     LISTENING     60158    /var/tmp/vhost.0
+```
