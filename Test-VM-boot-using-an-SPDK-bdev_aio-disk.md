@@ -167,3 +167,16 @@ Create the vhost controller:
 ```
 $RPC_PY vhost_create_blk_controller -r temp_vm temp_vm_aio
 ```
+
+Run the VM:
+```
+sudo /opt/cloud-hypervisor/v35.1/cloud-hypervisor \
+    --kernel /opt/fw/edk2-stable202302/x64/CLOUDHV.fd \
+    --disk path=/tmp/ubuntu-cloudinit.img \
+    --disk vhost_user=true,socket=/var/storage/vhost/temp_vm,num_queues=1,queue_size=256 \
+    --cpus boot=1 \
+    --memory size=2G,hugepages=on,shared=true \
+    --net "tap=,mac=,ip=,mask=" \
+    --serial tty \
+    --console off
+```
