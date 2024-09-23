@@ -143,3 +143,13 @@ To check status
 ```
 sudo socat - UNIX-CONNECT:/var/tmp/spdk.sock < ~/tmp/req.1 | jq .
 ```
+
+## Test VM in Prod
+
+```
+mkdir -p /var/storage/tmp
+cd /var/storage/tmp
+cp /var/scp /var/storage/images/ubuntu-jammy-20240701.raw disk.raw
+truncate -s 10G disk.raw
+chmod a+w disk.raw
+```
