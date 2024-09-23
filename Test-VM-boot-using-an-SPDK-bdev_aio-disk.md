@@ -146,10 +146,24 @@ sudo socat - UNIX-CONNECT:/var/tmp/spdk.sock < ~/tmp/req.1 | jq .
 
 ## Test VM in Prod
 
+Create the disk image
+
 ```
 mkdir -p /var/storage/tmp
 cd /var/storage/tmp
 cp /var/scp /var/storage/images/ubuntu-jammy-20240701.raw disk.raw
 truncate -s 10G disk.raw
 chmod a+w disk.raw
+```
+
+Create the aio bdev:
+
+```
+export RPC_PY="/opt/spdk-v23.09-ubi-0.2/scripts/rpc.py -s /home/spdk/spdk-v23.09-ubi-0.2.sock"
+$RPC_PY bdev_aio_create /var/storage/tmp/disk.raw temp_vm_aio 4096
+```
+
+Create the vhost controller:
+```
+$RPC_PY vhost_create_blk_controller -r temp_vm temp_vm_aio
 ```
